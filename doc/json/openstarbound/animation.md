@@ -69,5 +69,7 @@ The `properties` or `frameProperties` of a partState can define an `imageParts` 
     "flippedZLevel" : 0.0, // optional
     "fullbright" : false, // inherits from part properties if not defined
     "centered" : false, // inherits from part properties if not defined
+    "transformationGroups" : [] // transformgroups applied to this image, combined with the tranforms of its parent part
 }
+```
 The zLevel for imageParts is self contained to the part it is attached to and only used for sorting between images attached to the same part.
