@@ -106,7 +106,13 @@ Note the ChestLegsSlot ones having a number that doesn't exactly line up with th
 Take a look at the animations in [/humanoid/opensb/](https://github.com/OpenStarbound/OpenStarbound/blob/main/assets/opensb/humanoid/opensb/) for examples on how this is used.
 
 ### /humanoid/opensb/build.lua
-OSB includes its own animation file and scripts that are used to imitate the hardcoded humanoid animations from retail, for a functional example, a species file would define this. The additional values here will be explained in the following steps.
+OSB has a humanoid builder script that can automatically populate an animation with values from the values in the humanoid config that control retail's humanoid animations. [/humanoid/opensb/build.lua](https://github.com/OpenStarbound/OpenStarbound/blob/main/assets/opensb/humanoid/opensb/build.lua) The script recieves the `identity` of a humanoid, which is a table of the customization values. It also recieves `humanoidParameters` which is another table, containing values usually used to override the humanoid config, this is entity specific, and can be thought of similar to the instanced parameters of an item, `humanoidConfig` this is the `humanoidOverrides` value of your species merged with the file pointed to by the species `humanoidConfig` path, and optionally the final argument passed is the `npcHumanoidConfig` this is often going to be nil, and usually is only used by unique NPCs (like Koichi, Esther) and in the rare case it isn't nil, it should be used in place of the species's normal config, not merged with it.
+
+The humanoid build script is run whenever a humanoid initializes, taking in those arguments, doing whatever logic it wants to modify the resulting humanoid config (which contains the animation) and then returns it. 
+
+This particular build script is meant to read values from the humanoid config that are used by the retail SB animation system, and then use them to populate values in our more configurable animations.
+
+A species file using it would probably have this.
 ```json
 {
 	"buildScripts" : "/humanoid/opensb/build.lua",
