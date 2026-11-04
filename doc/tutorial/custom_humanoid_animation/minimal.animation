@@ -1,0 +1,400 @@
+{
+	"version" : 1,
+	"globalTagDefaults" : {
+	},
+	"animatedParts": {
+        "stateTypes": {
+			"frontArm" : {
+				"priority" : 1,
+				"default" : "idle",
+				"states" : {
+					"idle" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"rotation" : {"frames" : 1, "cycle" : 0, "mode":"end"}
+				}
+			},
+			"backArm" : {
+				"priority" : 1,
+				"default" : "idle",
+				"states" : {
+					"idle" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"rotation" : {"frames" : 1, "cycle" : 0, "mode":"end"}
+				}
+			},
+            "frontHandItem" : {
+				"priority" : 0,
+				"default" : "inside",
+				"states" : {
+					"outside" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"inside" : {"frames" : 1, "cycle" : 0, "mode":"end"}
+				}
+			},
+			"backHandItem" : {
+				"priority" : 0,
+				"default" : "inside",
+				"states" : {
+					"outside" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"inside" : {"frames" : 1, "cycle" : 0, "mode":"end"}
+				}
+			},
+			"backArmDance" : {
+				"priority" : 2,
+				"default" : "idle",
+				"states" : {
+					"idle" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"dance" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					// you can omit all of these other states if you want.
+					"idle.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"walk.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.8": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"run.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.8": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"hidden.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"jump.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"jump.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"jump.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"jump.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"fall.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"fall.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"fall.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"fall.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"swimIdle.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swimIdle.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"swim.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"sit.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"lay.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"idleMelee": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"duckMelee": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					// doubt they'll see use but you never know
+					"climb.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.8": {"frames" : 1, "cycle" : 0, "mode":"end"}
+
+				}
+			},
+			"frontArmDance" : {
+				"priority" : 2,
+				"default" : "idle",
+				"states" : {
+					"idle" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"dance" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					// you can omit all of these other states if you want.
+					"idle.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"walk.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.8": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"run.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.8": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"hidden.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"jump.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"jump.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"jump.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"jump.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"fall.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"fall.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"fall.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"fall.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"swimIdle.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swimIdle.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"swim.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"sit.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"lay.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"idleMelee": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"duckMelee": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					// doubt they'll see use but you never know
+					"climb.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.8": {"frames" : 1, "cycle" : 0, "mode":"end"}
+				}
+			},
+			"bodyDance" : {
+				"priority" : 2,
+				"default" : "idle",
+				"states" : {
+					"idle" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"dance" : {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					// you can omit all of these other states if you want.
+					"idle.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"idle.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"walk.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"walk.8": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"run.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"run.8": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"hidden.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"jump.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"jump.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"jump.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"jump.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"fall.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"fall.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"fall.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"fall.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"swimIdle.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swimIdle.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"swim.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"swim.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"sit.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"lay.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					"idleMelee": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"duckMelee": {"frames" : 1, "cycle" : 0, "mode":"end"},
+
+					// doubt they'll see use but you never know
+					"climb.1": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.2": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.3": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.4": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.5": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.6": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.7": {"frames" : 1, "cycle" : 0, "mode":"end"},
+					"climb.8": {"frames" : 1, "cycle" : 0, "mode":"end"}
+				}
+			}
+		},
+		"parts":{
+			"anchor": {
+				"properties": {
+					"centered": true,
+					"zLevel": 0			
+				}	
+			},
+			"body": {
+				"properties": {
+					"centered": true,
+					"zLevel": 9,
+					"anchorPart" : "anchor",
+					"feetOffset" : [0,0]
+				}	
+			},
+			"head": {
+				"properties": {
+					"centered": true,
+					"zLevel": 6,
+					"transformationGroups": ["headRotation"],
+					"anchorPart" : "body",
+					"rotationCenter": [0,0],
+					"mouthOffset": [0,0]
+				}
+			},
+			"backArm": {
+				"properties": {
+					"centered": true,
+					"zLevel": 2,
+					"anchorPart" : "body",
+					"rotationCenter": [0,0]
+				},
+				"partStates": {
+					"backArm" : {
+						"rotation": {"properties": {"transformationGroups": ["backArmRotation"]}}
+					}
+				}
+			},
+			"backHandItem":{
+				"properties" : {
+					"centered": true,
+					"zLevel": 4,
+					"anchorPart" : "backArm",
+					"transformationGroups": ["backHandItemRotation"],
+					"offset": [0,0]
+				},
+				"partStates" : {
+					"backHandItem" : {
+						"outside" : {"properties":{"zLevel":1}}
+					}
+				}
+			},
+			"frontArm": {
+				"properties": {
+					"centered": true,
+					"zLevel": 16,
+					"anchorPart" : "body",
+					"rotationCenter": [0,0]
+				},
+				"partStates": {
+					"frontArm" : {
+						"rotation": {"properties": {"transformationGroups": ["frontArmRotation"]}}
+					}
+				}
+			},
+			"frontHandItem":{
+				"properties" : {
+					"centered": true,
+					"zLevel": 15,
+					"anchorPart" : "frontArm",
+					"transformationGroups": ["frontHandItemRotation"],
+					"offset": [0,0]
+				},
+				"partStates" : {
+					"frontHandItem" : {
+						"outside" : {"properties":{"zLevel":18}}
+					}
+				}
+			},
+
+			"headCosmetic" : { // this is merely a part for the generated cosmetic parts to anchor to
+				"properties" : {
+					"centered": true,
+					"zLevel" : 14,
+					"anchorPart": "head",
+					"armorOffset": [0,0]
+				}
+			},
+			"chestLegsCosmetic" : { // chest and legs occupy the same part layer to layer over eachother
+				"properties" : {
+					"centered": true,
+					"zLevel" : 10,
+					"anchorPart" : "body",
+					"chestArmorOffset": [0,0],
+					"legsArmorOffset": [0,0]
+				}
+			},
+			"backCosmetic" : { // this is merely a part for the generated cosmetic parts to anchor to
+				"properties" : {
+					"centered": true,
+					"zLevel" : 5,
+					"anchorPart" : "body",
+					"armorOffset": [0,0]
+				}
+			}
+		}
+	},
+    "transformationGroups": {
+		"personalityArmOffset" : {"interpolated":false},
+		"personalityHeadOffset" : {"interpolated":false},
+
+		"headRotation": {"interpolated": true},
+		"bodyHeadRotation": {"interpolated": true},
+		"frontArmRotation": {"interpolated": true},
+		"backArmRotation": {"interpolated": true},
+		"frontHandItemRotation": {"interpolated": true},
+		"backHandItemRotation": {"interpolated": true},
+
+		"backCosmetic1Rotation": {"interpolated": true},
+		"backCosmetic2Rotation": {"interpolated": true},
+		"backCosmetic3Rotation": {"interpolated": true},
+		"backCosmetic4Rotation": {"interpolated": true},
+		"backCosmetic5Rotation": {"interpolated": true},
+		"backCosmetic6Rotation": {"interpolated": true},
+		"backCosmetic7Rotation": {"interpolated": true},
+		"backCosmetic8Rotation": {"interpolated": true},
+		"backCosmetic9Rotation": {"interpolated": true},
+		"backCosmetic10Rotation": {"interpolated": true},
+		"backCosmetic11Rotation": {"interpolated": true},
+		"backCosmetic12Rotation": {"interpolated": true},
+		"backCosmetic13Rotation": {"interpolated": true},
+		"backCosmetic14Rotation": {"interpolated": true},
+		"backCosmetic15Rotation": {"interpolated": true},
+		"backCosmetic16Rotation": {"interpolated": true},
+		"backCosmetic17Rotation": {"interpolated": true},
+		"backCosmetic18Rotation": {"interpolated": true},
+		"backCosmetic19Rotation": {"interpolated": true},
+		"backCosmetic20Rotation": {"interpolated": true}
+	},
+	"sounds": {
+	},
+	"particleEmitters": {
+	}
+}
