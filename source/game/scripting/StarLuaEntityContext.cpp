@@ -630,8 +630,17 @@ LuaMethods<EntityContext> LuaUserDataMethods<EntityContext>::make() {
         auto const& entity = context.entity;
         if (!entity->inWorld())
             return {};
-        if (auto loungeable = as<LoungeableEntity>(entity))
-            return loungeable->entitiesLoungingIn(anchorIndex.value()).values();
+        if (auto loungeable = as<LoungeableEntity>(entity)) {
+            if (anchorIndex.isValid()) {
+                return loungeable->entitiesLoungingIn(anchorIndex.value()).values();
+            } else {
+                return loungeable->entitiesLounging().values().transformed(
+                    [](pair<EntityId, size_t> p) -> EntityId {
+                        return p.first;
+                    }
+                );
+            }
+        }
         return {};
     });
 
@@ -654,6 +663,16 @@ LuaMethods<EntityContext> LuaUserDataMethods<EntityContext>::make() {
             return {};
         if (auto loungeable = as<LoungeableEntity>(entity))
             return loungeable->anchorCount();
+        return {};
+    });
+    methods.registerMethod("loungeAnchor",
+    [&](EntityContext const& context, int anchorIndex) -> Maybe<JsonObject> {
+        auto const& entity = context.entity;
+        if (!entity->inWorld())
+            return {};
+        if (auto loungeable = as<LoungeableEntity>(entity))
+            if (auto anchor = loungeable->loungeAnchor(anchorIndex))
+                return anchor->toJson();
         return {};
     });
 
