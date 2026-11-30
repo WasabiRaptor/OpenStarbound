@@ -264,6 +264,7 @@ void Player::diskLoad(Json const& diskStore) {
   auto speciesDatabase = Root::singleton().speciesDatabase();
   auto speciesDef = speciesDatabase->species(m_identity.species);
   m_shipSpecies = diskStore.getString("shipSpecies", m_identity.species);
+  m_aiSpecies = diskStore.getString("aiSpecies", m_shipSpecies);
 
   m_questManager->diskLoad(diskStore.get("quests", JsonObject{}));
   m_companions->diskLoad(diskStore.get("companions", JsonObject{}));
@@ -2304,9 +2305,15 @@ void Player::applyShipUpgrades(Json const& upgrades) {
 void Player::setShipSpecies(String species) {
   m_shipSpecies = std::move(species);
 }
+void Player::setAiSpecies(String species) {
+  m_aiSpecies = std::move(species);
+}
 
 String Player::shipSpecies() const {
   return m_shipSpecies;
+}
+String Player::aiSpecies() const {
+  return m_aiSpecies;
 }
 
 String Player::name() const {

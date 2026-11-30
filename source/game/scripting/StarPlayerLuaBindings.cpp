@@ -296,6 +296,16 @@ LuaCallbacks LuaBindings::makePlayerCallbacks(Player* player) {
   callbacks.registerCallback("shipUpgrades", [player]() { return player->shipUpgrades().toJson(); });
   callbacks.registerCallback("upgradeShip", [player](Json const& upgrades) { player->applyShipUpgrades(upgrades); });
 
+  callbacks.registerCallback("shipSpecies", [player]() { return player->shipSpecies(); });
+  // I'm adding this so it isn't purely decided by the parameter on your ship when you last visited
+  // but theres only specific conditions when its actually relevant, such as, leaving the ship, and changing this value
+  // then deleting the shipworld to make it re-generate, upgrading a ship will always use whatever value of
+  // ship.species in the world parameters
+  callbacks.registerCallback("setShipSpecies", [player](String const& species) { player->setShipSpecies(species); });
+
+  callbacks.registerCallback("aiSpecies", [player]() { return player->aiSpecies(); });
+  callbacks.registerCallback("setAiSpecies", [player](String const& species) { player->setAiSpecies(species); });
+
   callbacks.registerCallback("setUniverseFlag", [player](String const& flagName) {
       player->clientContext()->rpcInterface()->invokeRemote("universe.setFlag", flagName);
     });

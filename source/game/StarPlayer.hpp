@@ -311,8 +311,11 @@ public:
   ShipUpgrades shipUpgrades();
   void setShipUpgrades(ShipUpgrades shipUpgrades);
   void applyShipUpgrades(Json const& upgrades);
+  
   void setShipSpecies(String species);
   String shipSpecies() const;
+  void setAiSpecies(String species);
+  String aiSpecies() const;
 
   String name() const override;
   void setName(String const& name);
@@ -635,6 +638,7 @@ private:
   PlayerModeConfig m_modeConfig;
   ShipUpgrades m_shipUpgrades;
   String m_shipSpecies;
+  String m_aiSpecies;
 
   ToolUserPtr m_tools;
   ArmorWearerPtr m_armor;
