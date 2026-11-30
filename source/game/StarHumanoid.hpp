@@ -6,6 +6,7 @@
 #include "StarParticle.hpp"
 #include "StarNetworkedAnimator.hpp"
 #include "StarNetElement.hpp"
+#include "StarLoungingEntities.hpp"
 
 namespace Star {
 
@@ -525,12 +526,17 @@ public:
   void setHumanoidParameters(JsonObject parameters);
   JsonObject humanoidParameters();
 
+  LoungeableEntity::LoungePositions* loungePositions();
+  LoungeableEntity::LoungePositions const* loungePositions() const;
+
 private:
   void setupNetElements();
 
   Json m_config;
   NetElementHashMap<String,Json> m_humanoidParameters;
   HumanoidPtr m_humanoid;
+
+  LoungeableEntity::LoungePositions m_loungePositions;
 };
 
 template <typename T>

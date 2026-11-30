@@ -14,5 +14,9 @@
 
   "inventoryFilters" : { "default" : {} },
 
+  "slaveControlTimeout" : 2.0,
+  "slaveControlHeartbeat" : 1.0,
+
+
   "swapDance" : null // Set this to a valid dance to trigger on character swap.
 }

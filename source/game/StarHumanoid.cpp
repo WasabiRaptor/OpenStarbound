@@ -2569,5 +2569,20 @@ void NetHumanoid::setupNetElements() {
   clearNetElements();
   addNetElement(m_humanoid->networkedAnimator());
   addNetElement(&m_humanoidParameters);
+
+  for (auto const& pair : m_humanoid->humanoidConfig(false).getObject("loungePositions", JsonObject())) {
+    m_loungePositions.set(pair.first, LoungeableEntity::LoungePositionConfig(pair.second));
+  }
+  m_loungePositions.sortByKey();
+  for (auto& p : m_loungePositions) {
+    p.second.setupNetStates(this, 10);
+  }
+}
+
+LoungeableEntity::LoungePositions* NetHumanoid::loungePositions() {
+  return &m_loungePositions;
+}
+LoungeableEntity::LoungePositions const* NetHumanoid::loungePositions() const {
+  return &m_loungePositions;
 }
 }

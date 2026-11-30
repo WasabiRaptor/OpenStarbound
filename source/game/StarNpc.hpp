@@ -40,6 +40,7 @@ class Npc
     public virtual ChattyEntity,
     public virtual InteractiveEntity,
     public virtual LoungingEntity,
+    public virtual LoungeableEntity,
     public virtual ToolUserEntity,
     public virtual PhysicsEntity,
     public virtual EmoteEntity {
@@ -221,6 +222,12 @@ public:
   HumanoidPtr humanoid() const;
 
   bool forceNude() const;
+
+  virtual LoungeableEntity::LoungePositions* loungePositions() override;
+  virtual LoungeableEntity::LoungePositions const* loungePositions() const override;
+  virtual EntityRenderLayer loungeRenderLayer(size_t anchorPositionIndex) const override;
+  virtual NetworkedAnimator const* networkedAnimator() const override;
+  virtual NetworkedAnimator * networkedAnimator()  override;
 
 private:
   Vec2F getAbsolutePosition(Vec2F relativePosition) const;

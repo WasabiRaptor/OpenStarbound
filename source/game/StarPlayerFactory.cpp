@@ -49,6 +49,9 @@ PlayerConfig::PlayerConfig(JsonObject const& cfg) {
 
   for (auto& p : cfg.get("genericScriptContexts").optObject().value(JsonObject()))
     genericScriptContexts[p.first] = p.second.toString();
+
+  slaveControlTimeout = cfg.get("slaveControlTimeout").toFloat();
+  slaveControlHeartbeat = cfg.get("slaveControlHeartbeat").toFloat();
 }
 
 PlayerFactory::PlayerFactory() : m_rebuilder(make_shared<Rebuilder>("player")) {
