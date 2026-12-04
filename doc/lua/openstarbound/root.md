@@ -281,3 +281,17 @@ Returns a json object of the config, and path for the given foliage.
 #### `Json` root.treeStemConfig(`String` typeName)
 
 Returns a json object of the config, and path for the given stem.
+
+---
+
+#### `RectF` root.drawablesBoundBox(`List<Drawable>` drawables,  `Maybe<bool>` cropImages)
+
+Returns the bound box for the list of drawables. If cropImages is true, the empty regions of the images will not contribute to the bounds.
+
+---
+
+#### `RectF` root.jsonDrawablesBoundBox(`List<Drawable>` drawables,  `Maybe<bool>` cropImages)
+
+Returns the bound box for the list of drawables. If cropImages is true, the empty regions of the images will not contribute to the bounds.
+
+The game has two different conversions when loading drawbles, one for lua and one for json. This one uses the json conversion rather than the lua one. This is better suited for the json type output that callbacks like `world.entityPortrait()` and similar will return as the normal lua conversion often discards the transformations defined in the json structure for drawables.
