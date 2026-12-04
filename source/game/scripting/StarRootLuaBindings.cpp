@@ -444,6 +444,13 @@ LuaCallbacks LuaBindings::makeRootCallbacks() {
     return root->plantDatabase()->treeStemConfig(typeName);
   });
 
+  callbacks.registerCallback("drawablesBoundBox", [root](List<Drawable> const& drawables,  Maybe<bool> const& cropImages) -> RectF {
+    return Drawable::boundBoxAll(drawables, cropImages.value());
+  });
+  callbacks.registerCallback("jsonDrawablesBoundBox", [root](JsonArray const& drawables,  Maybe<bool> const& cropImages) -> RectF {
+    return Drawable::boundBoxAll(drawables.transformed([](Json config) -> Drawable {return Drawable(config);}), cropImages.value());
+  });
+
   return callbacks;
 }
 
