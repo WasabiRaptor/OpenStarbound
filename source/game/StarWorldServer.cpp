@@ -798,7 +798,13 @@ void WorldServer::handleIncomingPackets(ConnectionId clientId, List<PacketPtr> c
         try {
           // createRadioMessage throws RadioMessageDatabaseException on invalid input
           // (unknown messageId, missing required fields, etc.).
-          (void)Root::singleton().radioMessageDatabase()->createRadioMessage(configArg);
+          if (configArg.isType(Json::Type::String)) {
+            (void)Root::singleton().radioMessageDatabase()->radioMessage(configArg.toString());
+          } else if (configArg.isType(Json::Type::Object)) {
+            (void)Root::singleton().radioMessageDatabase()->createRadioMessage(configArg);
+          } else {
+            throw RadioMessageDatabaseException("Invalid radio message specification; expected message name or configuration.");
+          }
           valid = true;
         } catch (std::exception const& e) {
           rejectMessage(strf("invalid radio message: {}", e.what()));

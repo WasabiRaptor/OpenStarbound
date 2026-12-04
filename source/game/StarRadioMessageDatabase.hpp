@@ -35,10 +35,11 @@ public:
   RadioMessageDatabase();
 
   RadioMessage radioMessage(String const& messageName) const;
-  RadioMessage createRadioMessage(Json const& config, Maybe<String> const& uniqueId = {}) const;
+  Json radioMessageConfig(String const& messageName) const;
+  RadioMessage createRadioMessage(Json const& config) const;
 
 private:
-  StringMap<RadioMessage> m_radioMessages;
+  StringMap<Json> m_radioMessages;
 };
 
 }

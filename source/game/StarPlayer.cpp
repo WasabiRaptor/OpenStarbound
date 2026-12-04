@@ -2756,10 +2756,16 @@ Maybe<RadioMessage> Player::pullPendingRadioMessage() {
 void Player::queueRadioMessage(Json const& messageConfig, float delay) {
   RadioMessage message;
   try {
-    message = Root::singleton().radioMessageDatabase()->createRadioMessage(messageConfig);
-
-    while (message.speciesAiMessage.contains(shipSpecies()) || message.speciesMessage.contains(species()))
-      message = message.speciesAiMessage.value(shipSpecies(), message.speciesMessage.value(species()));
+    auto radioMessageDatabase = Root::singleton().radioMessageDatabase();
+    Json config;
+    if (messageConfig.isType(Json::Type::String)) {
+      config = radioMessageDatabase->radioMessageConfig(messageConfig.toString());
+    } else if (config.isType(Json::Type::Object)) {
+      config = jsonMerge(Root::singleton().assets()->json("/radiomessages.config:messageDefaults"), messageConfig);
+    } else {
+      throw RadioMessageDatabaseException("Invalid radio message specification; expected message name or configuration.");
+    }
+    message = radioMessageDatabase->createRadioMessage(config);
 
     if (message.type == RadioMessageType::Tutorial && !Root::singleton().configuration()->get("tutorialMessages").toBool())
       return;
@@ -2767,7 +2773,7 @@ void Player::queueRadioMessage(Json const& messageConfig, float delay) {
     // non-absolute portrait image paths are assumed to be a frame name within the player's species-specific AI
 
     if (!message.portraitImage.empty() && message.portraitImage[0] != '/')
-      message.portraitImage = Root::singleton().aiDatabase()->portraitImage(shipSpecies(), message.portraitImage);
+      message.portraitImage = Root::singleton().aiDatabase()->portraitImage(aiSpecies(), message.portraitImage);
   } catch (RadioMessageDatabaseException const& e) {
     Logger::error("Couldn't queue radio message '{}': {}", messageConfig, e.what());
     return;
