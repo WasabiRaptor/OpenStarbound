@@ -91,7 +91,7 @@ public:
 
   RpcPromise<Json> sendWorldMessage(WorldId const& worldId, String const& message, JsonArray const& args = {});
 
-  void clientWarpPlayer(ConnectionId clientId, WarpAction action, bool deploy = false);
+  void clientWarpPlayer(ConnectionId clientId, WarpAction action, bool deploy = false, bool authorized = false);
   void clientFlyShip(ConnectionId clientId, Vec3I const& system, SystemLocation const& location, Json const& settings = {});
   WorldId clientWorld(ConnectionId clientId) const;
   CelestialCoordinate clientShipCoordinate(ConnectionId clientId) const;
@@ -208,7 +208,7 @@ private:
   void acceptConnection(UniverseConnection connection, Maybe<HostAddress> remoteAddress);
 
   // Main lock and clients read lock must be held when calling
-  WarpToWorld resolveWarpAction(WarpAction warpAction, ConnectionId clientId, bool deploy) const;
+  WarpToWorld resolveWarpAction(WarpAction warpAction, ConnectionId clientId, bool deploy, bool authorized) const;
   bool canWarpToShip(ConnectionId clientId, Uuid const& targetShipUuid) const;
 
   void doDisconnection(ConnectionId clientId, String const& reason);
@@ -293,7 +293,7 @@ private:
   CommandProcessorPtr m_commandProcessor;
   TeamManagerPtr m_teamManager;
 
-  HashMap<ConnectionId, pair<WarpAction, bool>> m_pendingPlayerWarps;
+  HashMap<ConnectionId, tuple<WarpAction, bool, bool>> m_pendingPlayerWarps;
   HashMap<ConnectionId, HashMap<ClientSubWorldId, WorldId>> m_pendingSubWorlds;
   HashMap<ConnectionId, pair<tuple<Vec3I, SystemLocation, Json>, Maybe<double>>> m_queuedFlights;
   HashMap<ConnectionId, tuple<Vec3I, SystemLocation, Json>> m_pendingFlights;

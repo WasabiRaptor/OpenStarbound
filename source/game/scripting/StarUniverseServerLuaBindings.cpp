@@ -28,7 +28,7 @@ LuaCallbacks LuaBindings::makeUniverseServerCallbacks(UniverseServer* universe) 
   callbacks.registerCallbackWithSignature<void, ConnectionId, Maybe<String>>("disconnectClient", bind(UniverseServerCallbacks::disconnectClient, universe, _1, _2));
   callbacks.registerCallbackWithSignature<void, ConnectionId, Maybe<String>, bool, bool, Maybe<int>>("banClient", bind(UniverseServerCallbacks::banClient, universe, _1, _2, _3, _4, _5));
   callbacks.registerCallback("warpClient", [universe](ConnectionId clientId, String action, Maybe<bool> deploy) {
-    universe->clientWarpPlayer(clientId, parseWarpAction(action), deploy.value(false));
+    universe->clientWarpPlayer(clientId, parseWarpAction(action), deploy.value(false), true);
   });
 
   callbacks.registerCallback("setServerAccount", [universe](String const& account, String const& password, Maybe<bool> admin) {

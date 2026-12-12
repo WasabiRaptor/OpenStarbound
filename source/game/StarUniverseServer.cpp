@@ -357,9 +357,9 @@ RpcPromise<Json> UniverseServer::sendWorldMessage(WorldId const& worldId, String
   return pair.first;
 }
 
-void UniverseServer::clientWarpPlayer(ConnectionId clientId, WarpAction action, bool deploy) {
+void UniverseServer::clientWarpPlayer(ConnectionId clientId, WarpAction action, bool deploy, bool authorized) {
   RecursiveMutexLocker locker(m_mainLock);
-  m_pendingPlayerWarps[clientId] = pair<WarpAction, bool>(std::move(action), std::move(deploy));
+  m_pendingPlayerWarps[clientId] = make_tuple(std::move(action), std::move(deploy), std::move(authorized));
 }
 
 void UniverseServer::clientFlyShip(ConnectionId clientId, Vec3I const& system, SystemLocation const& location, Json const& settings) {
@@ -985,15 +985,16 @@ void UniverseServer::warpPlayers() {
 
   for (auto const& clientId : m_pendingPlayerWarps.keys()) {
     auto& warp = m_pendingPlayerWarps.get(clientId);
-    WarpAction warpAction = warp.first;
-    bool deploy = warp.second;
+    WarpAction warpAction = get<0>(warp);
+    bool deploy = get<1>(warp);
+    bool isAuthorized = get<2>(warp);
 
     auto clientContext = m_clients.value(clientId);
     if (!clientContext)
       continue;
 
     if (auto toPlayerUuid = warpAction.ptr<WarpToPlayer>()) {
-      bool authorized = clientContext->isAdmin() || !m_secureWarps;
+      bool authorized = clientContext->isAdmin() || !m_secureWarps || isAuthorized;
       if (!authorized) {
         auto requesterTeam = m_teamManager->getTeam(clientContext->playerUuid());
         auto targetTeam = m_teamManager->getTeam(*toPlayerUuid);
@@ -1009,7 +1010,7 @@ void UniverseServer::warpPlayers() {
       }
     }
 
-    WarpToWorld warpToWorld = resolveWarpAction(warpAction, clientId, deploy);
+    WarpToWorld warpToWorld = resolveWarpAction(warpAction, clientId, deploy, isAuthorized);
 
     if (auto maybeToWorld = triggerWorldCreation(warpToWorld.world)) {
       Logger::info("UniverseServer: Warping player {} to {}", clientId, printWarpAction(warpToWorld));
@@ -1047,10 +1048,10 @@ void UniverseServer::warpPlayers() {
             }
           } else if (auto returnWarp = clientContext->playerReturnWarp()) {
             Logger::info("UniverseServer: Warping player {} failed, returning to '{}'", clientId, printWarpAction(returnWarp));
-            m_pendingPlayerWarps[clientId] = {returnWarp, false};
+            m_pendingPlayerWarps[clientId] = make_tuple(returnWarp, false, true);
           } else {
             Logger::info("UniverseServer: Warping player {} failed, returning to ship", clientId);
-            m_pendingPlayerWarps[clientId] = {WarpAlias::OwnShip, false};
+            m_pendingPlayerWarps[clientId] = make_tuple(WarpAlias::OwnShip, false, true);
           }
           m_connectionServer->sendPackets(clientId, {make_shared<PlayerWarpResultPacket>(true, warpAction, false)});
           m_pendingPlayerWarps.remove(clientId);
@@ -1467,7 +1468,7 @@ void UniverseServer::shutdownInactiveWorlds() {
       } else if (world->noClients() && world->shouldExpire()) {
         bool anyPendingWarps = false;
         for (auto const& p : m_pendingPlayerWarps) {
-          if (resolveWarpAction(p.second.first, p.first, p.second.second).world == world->worldId()) {
+          if (resolveWarpAction(get<0>(p.second), p.first, get<1>(p.second), get<2>(p.second)).world == world->worldId()) {
             anyPendingWarps = true;
             break;
           }
@@ -2346,7 +2347,7 @@ void UniverseServer::acceptConnection(UniverseConnection connection, Maybe<HostA
     Maybe<String> defaultReviveWarp = assets->json("/universe_server.config").optString("defaultReviveWarp");
     if (defaultReviveWarp) {
       Logger::info("UniverseServer: Spawning player at default warp");
-      clientWarpPlayer(clientId, parseWarpAction(*defaultReviveWarp));
+      clientWarpPlayer(clientId, parseWarpAction(*defaultReviveWarp), false, true);
     } else {
       Logger::info("UniverseServer: Spawning player at ship");
       clientWarpPlayer(clientId, WarpAlias::OwnShip);
@@ -2370,7 +2371,7 @@ void UniverseServer::acceptConnection(UniverseConnection connection, Maybe<HostA
     p.second->invoke("acceptConnection", clientId);
 }
 
-WarpToWorld UniverseServer::resolveWarpAction(WarpAction warpAction, ConnectionId clientId, bool deploy) const {
+WarpToWorld UniverseServer::resolveWarpAction(WarpAction warpAction, ConnectionId clientId, bool deploy, bool authorized) const {
   auto clientContext = m_clients.value(clientId);
   if (!clientContext)
     return {};
@@ -2433,7 +2434,7 @@ WarpToWorld UniverseServer::resolveWarpAction(WarpAction warpAction, ConnectionI
   }
 
   if (auto shipWorldId = toWorldId.ptr<ClientShipWorldId>()) {
-    if (m_secureWarps && !canWarpToShip(clientId, *shipWorldId))
+    if (m_secureWarps && !authorized && !canWarpToShip(clientId, *shipWorldId))
       return {};
   }
 
