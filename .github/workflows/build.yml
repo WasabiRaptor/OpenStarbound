@@ -109,34 +109,34 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           scripts/ci/windows/assemble.bat
-          ren client.zip OpenStarbound-Windows-Client.zip
-          ren server.zip OpenStarbound-Windows-Server.zip
+          ren client.zip SBQ-OpenStarbound-Windows-Client.zip
+          ren server.zip SBQ-OpenStarbound-Windows-Server.zip
 
       - name: Prepare Artifacts
         working-directory: ${{ github.workspace }}
         run: |
           7z -bb3 -mtp=2 -mm=Deflate64 -mx=9 a dist.zip -r dist\
-          ren dist.zip OpenStarbound-Windows-All-DevOnly.zip
+          ren dist.zip SBQ-OpenStarbound-Windows-All-DevOnly.zip
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Windows-All-DevOnly
-          path: OpenStarbound-Windows-All-DevOnly.zip
+          name: SBQ-OpenStarbound-Windows-All-DevOnly
+          path: SBQ-OpenStarbound-Windows-All-DevOnly.zip
           archive: false
 
       - name: Upload Client
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Windows-Client
-          path: OpenStarbound-Windows-Client.zip
+          name: SBQ-OpenStarbound-Windows-Client
+          path: SBQ-OpenStarbound-Windows-Client.zip
           archive: false
 
       - name: Upload Server
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Windows-Server
-          path: OpenStarbound-Windows-Server.zip
+          name: SBQ-OpenStarbound-Windows-Server
+          path: SBQ-OpenStarbound-Windows-Server.zip
           archive: false
           
       - name: Install Inno Setup
@@ -238,13 +238,13 @@ jobs:
 
       - name: Prepare Artifacts
         working-directory: ${{ github.workspace }}
-        run: tarlz -c9vf OpenStarbound-Linux-GCC.tar.lz dist
+        run: tarlz -c9vf SBQ-OpenStarbound-Linux-GCC.tar.lz dist
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-GCC
-          path: OpenStarbound-Linux-GCC.tar.lz
+          name: SBQ-OpenStarbound-Linux-GCC
+          path: SBQ-OpenStarbound-Linux-GCC.tar.lz
           archive: false
 
       - name: Run Tests
@@ -260,21 +260,21 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           scripts/ci/linux/assemble.sh
-          mv -v client.tar.lz OpenStarbound-Linux-GCC-Client.tar.lz
-          mv -v server.tar.lz OpenStarbound-Linux-GCC-Server.tar.lz
+          mv -v client.tar.lz SBQ-OpenStarbound-Linux-GCC-Client.tar.lz
+          mv -v server.tar.lz SBQ-OpenStarbound-Linux-GCC-Server.tar.lz
 
       - name: Upload Client Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-GCC-Client
-          path: OpenStarbound-Linux-GCC-Client.tar.lz
+          name: SBQ-OpenStarbound-Linux-GCC-Client
+          path: SBQ-OpenStarbound-Linux-GCC-Client.tar.lz
           archive: false
 
       - name: Upload Server Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-GCC-Server
-          path: OpenStarbound-Linux-GCC-Server.tar.lz
+          name: SBQ-OpenStarbound-Linux-GCC-Server
+          path: SBQ-OpenStarbound-Linux-GCC-Server.tar.lz
           archive: false
 
   build_linux_clang:
@@ -342,13 +342,13 @@ jobs:
 
       - name: Prepare Artifacts
         working-directory: ${{ github.workspace }}
-        run: tarlz -c9vf OpenStarbound-Linux-Clang.tar.lz dist
+        run: tarlz -c9vf SBQ-OpenStarbound-Linux-Clang.tar.lz dist
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-Clang
-          path: OpenStarbound-Linux-Clang.tar.lz
+          name: SBQ-OpenStarbound-Linux-Clang
+          path: SBQ-OpenStarbound-Linux-Clang.tar.lz
           archive: false
 
       - name: Run Tests
@@ -364,21 +364,21 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           scripts/ci/linux/assemble.sh
-          mv -v client.tar.lz OpenStarbound-Linux-Clang-Client.tar.lz
-          mv -v server.tar.lz OpenStarbound-Linux-Clang-Server.tar.lz
+          mv -v client.tar.lz SBQ-OpenStarbound-Linux-Clang-Client.tar.lz
+          mv -v server.tar.lz SBQ-OpenStarbound-Linux-Clang-Server.tar.lz
 
       - name: Upload Client Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-Clang-Client
-          path: OpenStarbound-Linux-Clang-Client.tar.lz
+          name: SBQ-OpenStarbound-Linux-Clang-Client
+          path: SBQ-OpenStarbound-Linux-Clang-Client.tar.lz
           archive: false
 
       - name: Upload Server Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-Clang-Server
-          path: OpenStarbound-Linux-Clang-Server.tar.lz
+          name: SBQ-OpenStarbound-Linux-Clang-Server
+          path: SBQ-OpenStarbound-Linux-Clang-Server.tar.lz
           archive: false
   
   build_linux_arm:
@@ -438,13 +438,13 @@ jobs:
 
       - name: Prepare Artifacts
         working-directory: ${{ github.workspace }}
-        run: tarlz -c9vf OpenStarbound-Linux-ARM-GCC.tar.lz dist
+        run: tarlz -c9vf SBQ-OpenStarbound-Linux-ARM-GCC.tar.lz dist
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-ARM-GCC
-          path: OpenStarbound-Linux-ARM-GCC.tar.lz
+          name: SBQ-OpenStarbound-Linux-ARM-GCC
+          path: SBQ-OpenStarbound-Linux-ARM-GCC.tar.lz
           archive: false
 
       - name: Run Tests
@@ -460,21 +460,21 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           scripts/ci/linux/assemble.sh
-          mv -v client.tar.lz OpenStarbound-Linux-ARM-GCC-Client.tar.lz
-          mv -v server.tar.lz OpenStarbound-Linux-ARM-GCC-Server.tar.lz
+          mv -v client.tar.lz SBQ-OpenStarbound-Linux-ARM-GCC-Client.tar.lz
+          mv -v server.tar.lz SBQ-OpenStarbound-Linux-ARM-GCC-Server.tar.lz
 
       - name: Upload Client Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-ARM-GCC-Client
-          path: OpenStarbound-Linux-ARM-GCC-Client.tar.lz
+          name: SBQ-OpenStarbound-Linux-ARM-GCC-Client
+          path: SBQ-OpenStarbound-Linux-ARM-GCC-Client.tar.lz
           archive: false
 
       - name: Upload Server Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-ARM-GCC-Server
-          path: OpenStarbound-Linux-ARM-GCC-Server.tar.lz
+          name: SBQ-OpenStarbound-Linux-ARM-GCC-Server
+          path: SBQ-OpenStarbound-Linux-ARM-GCC-Server.tar.lz
           archive: false
 
   build_linux_arm_clang:
@@ -537,13 +537,13 @@ jobs:
 
       - name: Prepare Artifacts
         working-directory: ${{ github.workspace }}
-        run: tarlz -c9vf OpenStarbound-Linux-ARM-Clang.tar.lz dist
+        run: tarlz -c9vf SBQ-OpenStarbound-Linux-ARM-Clang.tar.lz dist
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-ARM-Clang
-          path: OpenStarbound-Linux-ARM-Clang.tar.lz
+          name: SBQ-OpenStarbound-Linux-ARM-Clang
+          path: SBQ-OpenStarbound-Linux-ARM-Clang.tar.lz
           archive: false
 
       - name: Run Tests
@@ -559,21 +559,21 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           scripts/ci/linux/assemble.sh
-          mv -v client.tar.lz OpenStarbound-Linux-ARM-Clang-Client.tar.lz
-          mv -v server.tar.lz OpenStarbound-Linux-ARM-Clang-Server.tar.lz
+          mv -v client.tar.lz SBQ-OpenStarbound-Linux-ARM-Clang-Client.tar.lz
+          mv -v server.tar.lz SBQ-OpenStarbound-Linux-ARM-Clang-Server.tar.lz
 
       - name: Upload Client Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-ARM-Clang-Client
-          path: OpenStarbound-Linux-ARM-Clang-Client.tar.lz
+          name: SBQ-OpenStarbound-Linux-ARM-Clang-Client
+          path: SBQ-OpenStarbound-Linux-ARM-Clang-Client.tar.lz
           archive: false
 
       - name: Upload Server Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-Linux-ARM-Clang-Server
-          path: OpenStarbound-Linux-ARM-Clang-Server.tar.lz
+          name: SBQ-OpenStarbound-Linux-ARM-Clang-Server
+          path: SBQ-OpenStarbound-Linux-ARM-Clang-Server.tar.lz
           archive: false
 
   build-mac-intel:
@@ -638,26 +638,26 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           tarlz -c9vf dist.tar.lz dist
-          mv -v dist.tar.lz OpenStarbound-macOS-Intel.tar.lz
+          mv -v dist.tar.lz SBQ-OpenStarbound-macOS-Intel.tar.lz
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-macOS-Intel
-          path: OpenStarbound-macOS-Intel.tar.lz
+          name: SBQ-OpenStarbound-macOS-Intel
+          path: SBQ-OpenStarbound-macOS-Intel.tar.lz
           archive: false
 
       - name: Assemble Files
         working-directory: ${{ github.workspace }}
         run: |
           scripts/ci/macos/assemble.sh
-          mv -v client.tar.lz OpenStarbound-macOS-Intel-Client.tar.lz
+          mv -v client.tar.lz SBQ-OpenStarbound-macOS-Intel-Client.tar.lz
 
       - name: Upload Client Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-macOS-Intel-Client
-          path: OpenStarbound-macOS-Intel-Client.tar.lz
+          name: SBQ-OpenStarbound-macOS-Intel-Client
+          path: SBQ-OpenStarbound-macOS-Intel-Client.tar.lz
           archive: false
 
   build-mac-arm:
@@ -722,24 +722,24 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           tarlz -c9vf dist.tar.lz dist
-          mv -v dist.tar.lz OpenStarbound-macOS-Silicon.tar.lz
+          mv -v dist.tar.lz SBQ-OpenStarbound-macOS-Silicon.tar.lz
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-macOS-Silicon
-          path: OpenStarbound-macOS-Silicon.tar.lz
+          name: SBQ-OpenStarbound-macOS-Silicon
+          path: SBQ-OpenStarbound-macOS-Silicon.tar.lz
           archive: false
 
       - name: Assemble Files
         working-directory: ${{ github.workspace }}
         run: |
           scripts/ci/macos/assemble.sh
-          mv -v client.tar.lz OpenStarbound-macOS-Silicon-Client.tar.lz
+          mv -v client.tar.lz SBQ-OpenStarbound-macOS-Silicon-Client.tar.lz
 
       - name: Upload Client Files
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: OpenStarbound-macOS-Silicon-Client
-          path: OpenStarbound-macOS-Silicon-Client.tar.lz
+          name: SBQ-OpenStarbound-macOS-Silicon-Client
+          path: SBQ-OpenStarbound-macOS-Silicon-Client.tar.lz
           archive: false
