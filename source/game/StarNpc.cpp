@@ -61,9 +61,6 @@ Npc::Npc(NpcVariant const& npcVariant) {
   if (npcVariant.overrides)
     m_clientEntityMode = ClientEntityModeNames.getLeft(npcVariant.overrides.getString("clientEntityMode", "ClientSlaveOnly"));
 
-  if (npcVariant.overrides && npcVariant.overrides.contains("scale"))
-    m_movementController->setScale(npcVariant.overrides.getFloat("scale"));
-
   m_isInteractive.set(false);
 
   m_shifting.set(false);
@@ -82,6 +79,9 @@ Npc::Npc(NpcVariant const& npcVariant) {
   m_movementController = make_shared<ActorMovementController>(movementParameters);
   m_identityUpdated = false;
   m_deathParticleBurst.set(humanoid()->defaultDeathParticles());
+
+  if (npcVariant.overrides && npcVariant.overrides.contains("scale"))
+    m_movementController->setScale(npcVariant.overrides.getFloat("scale"));
 
   m_statusController = make_shared<StatusController>(m_npcVariant.statusControllerSettings);
   m_statusController->setPersistentEffects("innate", m_npcVariant.innateStatusEffects);
