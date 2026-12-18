@@ -562,7 +562,7 @@ List<Drawable> Npc::drawables(Vec2F position) {
   List<Drawable> drawables = m_statusController->backDrawables(position);
   clearLoungingDrawables();
   setupLoungingDrawables();
-  
+
   m_tools->setupHumanoidHandItemDrawables(*humanoid());
   auto anchor = as<LoungeAnchor>(m_movementController->entityAnchor());
 
@@ -1121,8 +1121,13 @@ bool Npc::isInteractive() const {
 }
 
 InteractAction Npc::interact(InteractRequest const& request) {
-  auto result = m_scriptComponent.invoke<Json>("interact",
-      JsonObject{{"sourceId", request.sourceId}, {"sourcePosition", jsonFromVec2F(request.sourcePosition)}}).value();
+  Vec2F diff = world()->geometry().diff(request.sourcePosition, position());
+  auto result = m_scriptComponent.invoke<Json>("interact", JsonObject{
+      {"source", JsonArray{diff[0], diff[1]}},
+      {"sourceId", request.sourceId},
+      {"sourcePosition", jsonFromVec2F(request.sourcePosition)},
+      {"interactPosition", jsonFromVec2F(request.interactPosition)}
+    }).value();
 
   if (result.isNull())
     return {};
